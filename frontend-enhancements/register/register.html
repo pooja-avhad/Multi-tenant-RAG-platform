@@ -1,0 +1,256 @@
+<div class="register-page">
+
+  <!-- Left Branding Section -->
+
+  <section class="brand-section">
+
+    <div class="brand-logo">
+      <span class="logo-icon">K</span>
+      <span>Knowledge AI</span>
+    </div>
+
+    <div class="brand-content">
+
+      <span class="brand-tag">
+        Enterprise AI Platform
+      </span>
+
+      <h1>
+        Unlock the Power of
+        Your Documents.
+      </h1>
+
+      <p>
+        Create your Knowledge AI account and
+        experience intelligent document search,
+        AI-powered answers and knowledge management.
+      </p>
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+          <span>✓</span>
+          AI-Powered Knowledge Assistant
+        </div>
+
+        <div class="feature-item">
+          <span>✓</span>
+          PDF and TXT Document Support
+        </div>
+
+        <div class="feature-item">
+          <span>✓</span>
+          Intelligent Vector Search
+        </div>
+
+        <div class="feature-item">
+          <span>✓</span>
+          JWT-Based Authentication
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="brand-footer">
+      Knowledge AI | Enterprise Knowledge Assistant
+    </div>
+
+  </section>
+
+  <!-- Right Registration Section -->
+
+  <section class="register-section">
+
+    <div class="register-card">
+
+      <div class="register-header">
+
+        <div class="register-icon">K</div>
+
+        <h2>Create Account</h2>
+
+        <p>
+          Get started with your Knowledge AI workspace.
+        </p>
+
+      </div>
+
+      <form
+        (ngSubmit)="register()"
+        #registerForm="ngForm"
+        novalidate
+      >
+
+        <!-- Error Message -->
+
+        <div
+          class="error-message"
+          *ngIf="errorMessage"
+          role="alert"
+        >
+          {{ errorMessage }}
+        </div>
+
+        <!-- Success Message -->
+
+        <div
+          class="success-message"
+          *ngIf="successMessage"
+          role="status"
+        >
+          {{ successMessage }}
+        </div>
+
+        <!-- Full Name -->
+
+        <div class="form-group">
+
+          <label for="name">
+            Full Name
+          </label>
+
+          <input
+            id="name"
+            type="text"
+            name="name"
+            [(ngModel)]="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            maxlength="100"
+            required
+          />
+
+        </div>
+
+        <!-- Email Address -->
+
+        <div class="form-group">
+
+          <label for="email">
+            Email Address
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+          <div class="password-wrapper">
+
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Create your password"
+              autocomplete="new-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-pressed]="showPassword"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+          <small class="password-hint">
+            Password must contain at least 8 characters.
+          </small>
+
+        </div>
+
+        <!-- Confirm Password -->
+
+        <div class="form-group">
+
+          <label for="confirmPassword">
+            Confirm Password
+          </label>
+
+          <div class="password-wrapper">
+
+            <input
+              id="confirmPassword"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="toggleConfirmPassword()"
+              [attr.aria-pressed]="showConfirmPassword"
+            >
+              {{ showConfirmPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Register Button -->
+
+        <button
+          type="submit"
+          class="register-button"
+          [disabled]="isLoading || !!successMessage"
+        >
+
+          <span
+            class="loader"
+            *ngIf="isLoading"
+          ></span>
+
+          {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+
+        </button>
+
+      </form>
+
+      <!-- Login Link -->
+
+      <div class="login-link">
+
+        Already have an account?
+
+        <a routerLink="/login">
+          Sign In
+        </a>
+
+      </div>
+
+      <div class="security-note">
+        Passwords are securely hashed using BCrypt.
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

@@ -1,0 +1,233 @@
+<div class="admin-page">
+
+  <div class="admin-header">
+
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Admin Dashboard</h1>
+      <p>Monitor platform activity and manage user accounts.</p>
+    </div>
+
+    <button
+      class="refresh-btn"
+      (click)="loadDashboard()"
+      [disabled]="isLoading() || updatingUserId() !== null">
+      {{ isLoading() ? 'Refreshing...' : '↻ Refresh Dashboard' }}
+    </button>
+
+  </div>
+
+  <!-- Error Message -->
+
+  <div class="alert error-alert" *ngIf="errorMessage()">
+    {{ errorMessage() }}
+  </div>
+
+  <!-- Success Message -->
+
+  <div class="alert success-alert" *ngIf="successMessage()">
+    {{ successMessage() }}
+  </div>
+
+  <!-- Loading State -->
+
+  <div class="loading-state" *ngIf="isLoading()">
+    <div class="spinner"></div>
+    <p>Loading platform statistics...</p>
+  </div>
+
+  <!-- Statistics Cards -->
+
+  <div class="stats-grid" *ngIf="statistics() as stats">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">US</div>
+      <span>Total Users</span>
+      <h2>{{ stats.totalUsers }}</h2>
+      <small>Registered accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">EN</div>
+      <span>Enabled Users</span>
+      <h2>{{ stats.activeUsers }}</h2>
+      <small>Enabled accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">DS</div>
+      <span>Disabled Users</span>
+      <h2>{{ stats.disabledUsers }}</h2>
+      <small>Restricted accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">AD</div>
+      <span>Administrators</span>
+      <h2>{{ stats.totalAdmins }}</h2>
+      <small>Administrator accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">NU</div>
+      <span>Normal Users</span>
+      <h2>{{ stats.totalNormalUsers }}</h2>
+      <small>Standard user accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">DC</div>
+      <span>Total Documents</span>
+      <h2>{{ stats.totalDocuments }}</h2>
+      <small>Uploaded documents</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">CH</div>
+      <span>Chat Records</span>
+      <h2>{{ stats.totalChatRecords }}</h2>
+      <small>Saved AI interactions</small>
+    </div>
+
+  </div>
+
+  <!-- User Management -->
+
+  <section class="management-section">
+
+    <div class="section-header">
+
+      <div>
+        <h2>User Management</h2>
+        <p>View registered users and manage account access.</p>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="search"
+          placeholder="Search users..."
+          aria-label="Search users"
+          [ngModel]="searchTerm()"
+          (ngModelChange)="searchTerm.set($event)">
+      </div>
+
+    </div>
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User Details</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Registered On</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let user of filteredUsers">
+
+            <td>#{{ user.id }}</td>
+
+            <td>
+              <div class="user-info">
+
+                <div class="user-avatar">
+                  {{ user.name.charAt(0).toUpperCase() }}
+                </div>
+
+                <div>
+                  <strong>{{ user.name }}</strong>
+                  <small>{{ user.email }}</small>
+                </div>
+
+              </div>
+            </td>
+
+            <td>
+              <span
+                class="role-badge"
+                [class.admin-role]="user.role === 'ADMIN'">
+                {{ user.role }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.enabled]="user.enabled"
+                [class.disabled]="!user.enabled">
+
+                <span class="status-dot"></span>
+
+                {{ user.enabled ? 'Enabled' : 'Disabled' }}
+
+              </span>
+            </td>
+
+            <td>
+              {{ user.createdAt | date:'dd MMM yyyy' }}
+            </td>
+
+            <td>
+
+              <span
+                class="protected-label"
+                *ngIf="user.role === 'ADMIN'">
+                Protected
+              </span>
+
+              <button
+                *ngIf="user.role !== 'ADMIN'"
+                class="action-btn"
+                [class.disable-btn]="user.enabled"
+                [class.enable-btn]="!user.enabled"
+                [disabled]="updatingUserId() !== null || isLoading()"
+                (click)="toggleUserStatus(user)">
+
+                {{
+                  updatingUserId() === user.id
+                    ? 'Updating...'
+                    : user.enabled
+                      ? 'Disable'
+                      : 'Enable'
+                }}
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredUsers.length === 0 && !isLoading() && !errorMessage()">
+            <td colspan="6" class="empty-state">
+              No users found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredUsers.length }} of {{ users().length }} users
+    </div>
+
+  </section>
+
+  <div class="security-note">
+    <strong>Role-Based Access Control</strong>
+    <p>
+      Administrator accounts are protected.
+      Only authorized administrators can manage user access.
+    </p>
+  </div>
+
+</div>
